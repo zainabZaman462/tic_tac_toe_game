@@ -1,0 +1,139 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #1e1e2f;
+    color: #ffffff;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  body.light-mode {
+    background: #f9f9f9;
+    color: #333;
+  }
+  
+  h1 {
+    margin: 20px 0;
+    font-size: 2.5rem;
+  }
+  
+  .controls {
+    margin-bottom: 10px;
+  }
+  
+  label {
+    font-size: 1rem;
+    margin: 0 10px;
+  }
+  
+  .game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .scoreboard {
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    width: 250px;
+    font-size: 1.1rem;
+  }
+  
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 10px;
+    margin: 20px 0;
+  }
+  
+  .cell {
+    width: 100px;
+    height: 100px;
+    background-color: #2e2e3e;
+    border-radius: 10px;
+    font-size: 2.5rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s;
+  }
+  
+  body.light-mode .cell {
+    background-color: #ececec;
+    color: #333;
+  }
+  
+  .cell:hover {
+    background-color: #3a3a55;
+    transform: scale(1.05);
+  }
+  
+  body.light-mode .cell:hover {
+    background-color: #d1d1d1;
+  }
+  
+  .cell.taken {
+    pointer-events: none;
+    opacity: 0.75;
+  }
+  
+  .status {
+    margin: 10px;
+    font-size: 1.2rem;
+  }
+  
+  button {
+    background-color: #ff5c5c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 30px;
+  }
+  
+  button:hover {
+    background-color: #e04848;
+  }
+  
+  @media screen and (max-width: 500px) {
+    .board {
+      grid-template-columns: repeat(3, 80px);
+      gap: 8px;
+    }
+  
+    .cell {
+      width: 80px;
+      height: 80px;
+      font-size: 2rem;
+    }
+  
+    .scoreboard {
+      flex-direction: column;
+      gap: 5px;
+    }
+  }
+  
+  /* Winning line animation */
+  .cell.winner {
+    background-color: #ffca28; /* Yellow color for winner */
+    animation: highlight 1s ease-in-out;
+  }
+  
+  @keyframes highlight {
+    0% {
+      background-color: #ffca28;
+    }
+    50% {
+      background-color: #ff8c00;
+    }
+    100% {
+      background-color: #ffca28;
+    }
+  }
+  
